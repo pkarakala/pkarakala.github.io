@@ -31,7 +31,7 @@ reports:
     url: /assets/pdfs/your-project/report.pdf
 ```
 
-The title points directly to the repository or, when there is exactly one report, to that report. All report links remain visible in the archive. `related` accepts a list of `{ label, url }` for related external evidence. `date`, `context`, `role`, and `status` are optional; omit unknown details. The project Markdown body is for authoring notes and is not rendered as a case study.
+The title points directly to the repository or, when there is exactly one report, to that report. All report links remain visible in the archive. `related` accepts a list of `{ label, url }` for related external evidence. `date`, `context`, `role`, and `status` are optional; omit unknown details. Optional `subtitle`, `badges` (shown as one dot separated line), `highlights` and `skills` (shown behind a Details toggle), and `links` (labeled buttons, the first also used as the title link) support a fuller featured card; A Link Budget for Learning is the reference example. A cover `caption` is optional. The project Markdown body is for authoring notes and is not rendered as a case study.
 
 For a measured result or reproducible figure, add optional `evidence: { statement, label, url }`. The statement appears on both Home and Work, with a direct link to the methods, raw timings, or figure. Qualify device, workload, simulation conditions, and variability as needed; do not imply a one-device measurement is a general speedup. A conceptual cover image remains labeled with its caption on both pages.
 
@@ -43,7 +43,7 @@ Optional real images appear in the archive and, when featured, on the homepage w
 
 ## Choose selected work
 
-Add a unique positive `featuredOrder` to each project to include on the homepage. Remove the field to keep it only in the archive. Lower values appear first. `order` controls the full archive. The current selection is Optical Interconnect Co-Design (OICD), Quantum Photonics Labs, ML Systems Lab, and Cat Qubits at DuQuantum, in that order. Transformer Inference Analysis and Continuous Quantum Error Correction follow them in the archive, then fiber and optical systems work. Related subprojects can remain linked from a parent entry without appearing as duplicate archive cards. When consolidating entries, preserve old fragment URLs with `anchorAliases`.
+Add a unique positive `featuredOrder` to each project to include on the homepage. Remove the field to keep it only in the archive. Lower values appear first. `order` controls the full archive. The current selection is A Link Budget for Learning, Optical Interconnect Co-Design (OICD), Quantum Photonics Labs, ML Systems Lab, and Cat Qubits at DuQuantum, in that order. Transformer Inference Analysis and Continuous Quantum Error Correction follow them in the archive, then fiber and optical systems work. Related subprojects can remain linked from a parent entry without appearing as duplicate archive cards. When consolidating entries, preserve old fragment URLs with `anchorAliases`.
 
 ## Public downloads
 

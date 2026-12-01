@@ -9,7 +9,7 @@ evidence:
 category: Independent project
 date: October 2026
 order: 1
-featuredOrder: 1
+featuredOrder: 2
 repository: https://github.com/pkarakala/oicd
 status: Independent model built from public information. Not affiliated with any company whose work is cited.
 related:
