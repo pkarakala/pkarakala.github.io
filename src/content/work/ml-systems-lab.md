@@ -5,7 +5,7 @@ summary: Built three prototypes for PyTorch FX graph compilation, kernel fusion,
 category: Independent project
 date: January to April 2026
 order: 3
-featuredOrder: 3
+featuredOrder: 4
 anchorAliases: [tensor-descent, kernel-forge, accel-sim]
 repository: https://github.com/pkarakala/ml-systems-lab
 related:

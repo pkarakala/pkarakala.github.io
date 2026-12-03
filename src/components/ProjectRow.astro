@@ -6,28 +6,31 @@ interface Props { project: CollectionEntry<'work'>; index: number; archive?: boo
 const { project, index, archive = false, motif = false } = Astro.props;
 const p = project.data;
 const Heading = archive ? 'h2' : 'h3';
-const destination = p.repository ?? (p.reports.length === 1 ? p.reports[0].url : undefined);
+const destination = p.links[0]?.url ?? p.repository ?? (p.reports.length === 1 ? p.reports[0].url : undefined);
 const credit = p.attribution ?? (p.collaborators.length ? `With ${p.collaborators.join(', ')}.` : null);
 ---
 <article class:list={['project-row', { 'has-cover': Boolean(p.cover) }]} id={p.slug} aria-labelledby={`${p.slug}-title`}>
   {motif && !p.cover && <FloatingLogo placement="project" shape="initials" />}
   {archive && p.anchorAliases.map(alias => <span id={alias} class="project-anchor-alias" aria-hidden="true"></span>)}
-  <div class="project-meta"><span class="project-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span>{p.category}{p.context && <span class="project-context">{p.context}</span>}{archive && p.date && <span class="project-context project-date">{p.date}</span>}</span></div>
+  <div class="project-meta"><span class="project-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span>{p.category}{p.context && <span class="project-context">{p.context}</span>}{archive && p.date && <span class="project-context project-date">{p.date}</span>}{p.badges.length > 0 && <span class="project-context project-date project-badges">{p.badges.join(' · ')}</span>}</span></div>
   <div class="project-copy">
     <Heading id={`${p.slug}-title`}>{destination ? <a href={destination}>{p.title}</a> : p.title}</Heading>
+    {p.subtitle && <p class="project-subtitle">{p.subtitle}</p>}
     <p class="project-summary">{p.summary}</p>
     {p.evidence && <p class="project-evidence">{p.evidence.statement}</p>}
     {credit && <p class="project-credit">{credit}</p>}
     {archive && p.status && <p class="project-credit">{p.status}</p>}
     {archive && p.related.length > 0 && <ul class="related-links" aria-label={`${p.title} components`}>{p.related.map(link => <li><a href={link.url}>{link.label} <Arrow /></a></li>)}</ul>}
   </div>
-  {p.cover && <figure class="project-cover"><a href={p.cover.src} aria-label={`Open image for ${p.title}`}><img src={p.cover.src} alt={p.cover.alt} width={p.cover.width} height={p.cover.height} loading="lazy" decoding="async" /></a><figcaption>{p.cover.caption}</figcaption></figure>}
+  {p.cover && <figure class="project-cover"><a href={p.cover.src} aria-label={`Open image for ${p.title}`}><img src={p.cover.src} alt={p.cover.alt} width={p.cover.width} height={p.cover.height} loading="lazy" decoding="async" /></a>{p.cover.caption && <figcaption>{p.cover.caption}</figcaption>}</figure>}
   <div class:list={['project-actions', { 'grouped-reports': archive && Boolean(p.reportHeading) }]}>
+    {p.links.map(link => <a class="action-link" href={link.url} aria-label={`${link.label}: ${p.title}`}>{link.label} <Arrow /></a>)}
     {p.repository && <a class="action-link" href={p.repository} aria-label={`View on GitHub: ${p.title}`}>View on GitHub <Arrow /></a>}
     {p.evidence && <a class="action-link" href={p.evidence.url}>{p.evidence.label} <Arrow /></a>}
     {archive && p.reportHeading && <p class="report-heading">{p.reportHeading}</p>}
     {!archive && p.reports.length > 1 ? <a class="action-link" href={`/work.html#${p.slug}`}>View lab reports <Arrow direction="right" /></a> : p.reports.map(report => <a class="action-link" href={report.url} aria-label={`${report.label} PDF, ${p.title}`}>{report.label} <span class="file-kind">PDF</span><Arrow /></a>)}
-    {!p.repository && p.reports.length === 0 && <span class="muted">Summary only</span>}
+    {!p.repository && p.links.length === 0 && p.reports.length === 0 && <span class="muted">Summary only</span>}
   </div>
+  {(p.highlights.length > 0 || p.skills.length > 0) && <details class="project-video project-details"><summary class="action-link">Details</summary><div class="project-details-body">{p.highlights.length > 0 && <ul>{p.highlights.map(item => <li>{item}</li>)}</ul>}{p.skills.length > 0 && <p class="project-credit"><span class="project-skills-label">Skills:</span> {p.skills.join(' · ')}</p>}</div></details>}
   {p.video && <details class="project-video"><summary class="action-link">Watch the walkthrough <span class="file-kind">{p.video.duration}</span></summary><figure><video controls muted playsinline preload="none" poster={p.video.poster} width={p.video.width} height={p.video.height} aria-label={`${p.title} walkthrough, ${p.video.duration}, no audio`} aria-describedby={`${p.slug}-video-description`}><source src={p.video.src} type="video/mp4" /><a href={p.video.src}>Download the walkthrough video</a></video><figcaption id={`${p.slug}-video-description`}>{p.video.description}</figcaption></figure></details>}
 </article>

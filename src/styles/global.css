@@ -73,6 +73,10 @@ h3 { line-height: 1.3; }
 .project-video figure { margin-top: .75rem; }
 .project-video video { display: block; width: 100%; height: auto; background: var(--ink); border: 1px solid var(--rule); }
 .project-video figcaption { font-size: .875rem; color: var(--muted); margin-top: .5rem; max-width: 66ch; }
+.project-subtitle { font-size: 1.0625rem; color: var(--muted); margin: -.35rem 0 .75rem; max-width: 58ch; }
+.project-details-body { margin-top: .5rem; max-width: 66ch; }
+.project-details-body ul { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: .4rem; font-size: .9375rem; }
+.project-skills-label { color: var(--ink); }
 .archive-link { color: var(--accent); margin-top: .5rem; }
 .split-section { display: grid; grid-template-columns: 1fr 2.2fr; gap: 4rem; }
 .experience-row { display: flex; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
